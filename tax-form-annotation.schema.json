@@ -1,0 +1,201 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://instead.com/schemas/tax-form-annotation.schema.json",
+  "title": "Tax Form Annotation Schema",
+  "description": "Schema for defining annotations on U.S. tax forms",
+  "type": "object",
+  "required": ["formId", "version", "pageDimensions", "pages"],
+  "properties": {
+    "formId": {
+      "type": "string",
+      "description": "Unique identifier for the form (e.g., IRS_1040_2024)",
+      "pattern": "^[A-Z]+_[A-Z0-9_]+_[0-9]{4}$"
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of this annotation",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "taxYear": { "type": "integer", "minimum": 2000, "maximum": 2100 },
+        "irsRevision": { "type": "string" },
+        "description": { "type": "string" },
+        "keywords": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "taxYear"]
+    },
+    "pageDimensions": {
+      "type": "object",
+      "required": ["width", "height", "unit"],
+      "properties": {
+        "width": { "type": "number", "minimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "unit": { 
+          "type": "string", 
+          "enum": ["pt", "px", "mm", "in"],
+          "description": "Unit of measurement (pt = points, 1/72 inch)"
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/TaxFormPage"
+      }
+    }
+  },
+  "definitions": {
+    "TaxFormPage": {
+      "type": "object",
+      "required": ["pageNumber", "annotations"],
+      "properties": {
+        "pageNumber": { 
+          "type": "integer", 
+          "minimum": 1,
+          "description": "1-indexed page number"
+        },
+        "title": { "type": "string" },
+        "backgroundImageUrl": { 
+          "type": "string", 
+          "format": "uri",
+          "description": "URL to the background form image/PDF"
+        },
+        "annotations": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/FieldAnnotation" }
+        }
+      }
+    },
+    "FieldAnnotation": {
+      "type": "object",
+      "required": ["id", "dataSourcePath", "position", "rendering"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for this annotation",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the field"
+        },
+        "dataSourcePath": {
+          "type": "string",
+          "description": "Dot-notation path to the value in taxpayer data",
+          "pattern": "^[@a-zA-Z][a-zA-Z0-9_.\\[\\]]*$"
+        },
+        "position": { "$ref": "#/definitions/Position" },
+        "rendering": { "$ref": "#/definitions/RenderingConfig" },
+        "validation": { "$ref": "#/definitions/ValidationRules" },
+        "condition": {
+          "type": "string",
+          "description": "Conditional expression for showing/hiding the field"
+        }
+      }
+    },
+    "Position": {
+      "type": "object",
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { 
+          "type": "number", 
+          "minimum": 0,
+          "description": "Distance from left edge of page"
+        },
+        "y": { 
+          "type": "number", 
+          "minimum": 0,
+          "description": "Distance from top edge of page"
+        },
+        "width": { 
+          "type": "number", 
+          "minimum": 0,
+          "description": "Width of the annotation box"
+        },
+        "height": { 
+          "type": "number", 
+          "minimum": 0,
+          "description": "Height of the annotation box"
+        }
+      }
+    },
+    "RenderingConfig": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["text", "currency", "date", "boolean_check", "ssn", "ein", "phone", "percentage", "integer"],
+          "description": "Type of value being rendered"
+        },
+        "fontFamily": {
+          "type": "string",
+          "default": "Courier"
+        },
+        "fontSize": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 72,
+          "default": 10
+        },
+        "fontWeight": {
+          "type": "string",
+          "enum": ["normal", "bold"],
+          "default": "normal"
+        },
+        "fontStyle": {
+          "type": "string",
+          "enum": ["normal", "italic"],
+          "default": "normal"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "default": "#000000"
+        },
+        "alignment": {
+          "type": "string",
+          "enum": ["left", "right", "center"],
+          "default": "left"
+        },
+        "verticalAlign": {
+          "type": "string",
+          "enum": ["top", "middle", "bottom"],
+          "default": "top"
+        },
+        "formatString": {
+          "type": "string",
+          "description": "Type-specific format string"
+        },
+        "overflow": {
+          "type": "string",
+          "enum": ["truncate", "wrap", "shrink"],
+          "default": "truncate"
+        },
+        "textTransform": {
+          "type": "string",
+          "enum": ["none", "uppercase", "lowercase"],
+          "default": "none"
+        },
+        "letterSpacing": {
+          "type": "number"
+        }
+      }
+    },
+    "ValidationRules": {
+      "type": "object",
+      "properties": {
+        "required": { "type": "boolean", "default": false },
+        "maxLength": { "type": "integer", "minimum": 1 },
+        "minValue": { "type": "number" },
+        "maxValue": { "type": "number" },
+        "pattern": { "type": "string", "format": "regex" },
+        "errorMessage": { "type": "string" }
+      }
+    }
+  }
+}

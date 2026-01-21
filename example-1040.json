@@ -1,0 +1,345 @@
+{
+    "formId": "IRS_1040_2024",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "U.S. Individual Income Tax Return",
+        "taxYear": 2024,
+        "irsRevision": "2024-01",
+        "description": "Form 1040 annotation for tax year 2024"
+    },
+    "pageDimensions": {
+        "width": 612,
+        "height": 792,
+        "unit": "pt"
+    },
+    "pages": [
+        {
+            "pageNumber": 1,
+            "title": "Form 1040 - Page 1 (2024)",
+            "backgroundImageUrl": "https://example.com/forms/f1040_2024_page1.pdf",
+            "annotations": [
+                {
+                    "id": "taxpayer_first_name",
+                    "description": "Your first name and middle initial",
+                    "dataSourcePath": "taxpayer.identity.firstName",
+                    "position": {
+                        "x": 72,
+                        "y": 140,
+                        "width": 144,
+                        "height": 14
+                    },
+                    "rendering": {
+                        "type": "text",
+                        "fontFamily": "Courier",
+                        "fontSize": 10,
+                        "alignment": "left",
+                        "textTransform": "uppercase"
+                    },
+                    "validation": {
+                        "required": true,
+                        "maxLength": 20
+                    }
+                },
+                {
+                    "id": "taxpayer_last_name",
+                    "description": "Last name",
+                    "dataSourcePath": "taxpayer.identity.lastName",
+                    "position": {
+                        "x": 220,
+                        "y": 140,
+                        "width": 180,
+                        "height": 14
+                    },
+                    "rendering": {
+                        "type": "text",
+                        "fontSize": 10,
+                        "alignment": "left",
+                        "textTransform": "uppercase"
+                    },
+                    "validation": {
+                        "required": true,
+                        "maxLength": 35
+                    }
+                },
+                {
+                    "id": "taxpayer_ssn",
+                    "description": "Your social security number",
+                    "dataSourcePath": "taxpayer.identity.ssn",
+                    "position": {
+                        "x": 470,
+                        "y": 140,
+                        "width": 100,
+                        "height": 14
+                    },
+                    "rendering": {
+                        "type": "ssn",
+                        "fontSize": 10,
+                        "alignment": "center",
+                        "formatString": "XXX-XX-XXXX"
+                    },
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "taxpayer_address_street",
+                    "description": "Home address (number and street)",
+                    "dataSourcePath": "taxpayer.address.street",
+                    "position": {
+                        "x": 72,
+                        "y": 168,
+                        "width": 350,
+                        "height": 14
+                    },
+                    "rendering": {
+                        "type": "text",
+                        "fontSize": 10,
+                        "alignment": "left",
+                        "textTransform": "uppercase"
+                    }
+                },
+                {
+                    "id": "taxpayer_address_city",
+                    "description": "City, town or post office",
+                    "dataSourcePath": "taxpayer.address.city",
+                    "position": {
+                        "x": 72,
+                        "y": 196,
+                        "width": 200,
+                        "height": 14
+                    },
+                    "rendering": {
+                        "type": "text",
+                        "fontSize": 10,
+                        "alignment": "left",
+                        "textTransform": "uppercase"
+                    }
+                },
+                {
+                    "id": "taxpayer_address_state",
+                    "description": "State",
+                    "dataSourcePath": "taxpayer.address.state",
+                    "position": {
+                        "x": 280,
+                        "y": 196,
+                        "width": 30,
+                        "height": 14
+                    },
+                    "rendering": {
+                        "type": "text",
+                        "fontSize": 10,
+                        "alignment": "center",
+                        "textTransform": "uppercase"
+                    }
+                },
+                {
+                    "id": "taxpayer_address_zip",
+                    "description": "ZIP code",
+                    "dataSourcePath": "taxpayer.address.zip",
+                    "position": {
+                        "x": 320,
+                        "y": 196,
+                        "width": 60,
+                        "height": 14
+                    },
+                    "rendering": {
+                        "type": "text",
+                        "fontSize": 10,
+                        "alignment": "left"
+                    }
+                },
+                {
+                    "id": "presidential_campaign_taxpayer",
+                    "description": "Presidential Election Campaign - You",
+                    "dataSourcePath": "elections.presidentialFund.taxpayer",
+                    "position": {
+                        "x": 424,
+                        "y": 170,
+                        "width": 10,
+                        "height": 10
+                    },
+                    "rendering": {
+                        "type": "boolean_check",
+                        "formatString": "X",
+                        "alignment": "center"
+                    }
+                },
+                {
+                    "id": "presidential_campaign_spouse",
+                    "description": "Presidential Election Campaign - Spouse",
+                    "dataSourcePath": "elections.presidentialFund.spouse",
+                    "position": {
+                        "x": 470,
+                        "y": 170,
+                        "width": 10,
+                        "height": 10
+                    },
+                    "rendering": {
+                        "type": "boolean_check",
+                        "formatString": "X",
+                        "alignment": "center"
+                    }
+                },
+                {
+                    "id": "line_1a_total_wages",
+                    "description": "Line 1a - Total amount from Form(s) W-2, box 1 (wages, salaries, tips)",
+                    "dataSourcePath": "financials.incomeSources.w2.totalWages",
+                    "position": {
+                        "x": 470,
+                        "y": 280,
+                        "width": 100,
+                        "height": 12
+                    },
+                    "rendering": {
+                        "type": "currency",
+                        "fontSize": 9,
+                        "alignment": "right",
+                        "formatString": "USD"
+                    }
+                },
+                {
+                    "id": "line_2b_taxable_interest",
+                    "description": "Line 2b - Taxable interest",
+                    "dataSourcePath": "financials.incomeSources.interest1099.amount",
+                    "position": {
+                        "x": 470,
+                        "y": 296,
+                        "width": 100,
+                        "height": 12
+                    },
+                    "rendering": {
+                        "type": "currency",
+                        "fontSize": 9,
+                        "alignment": "right"
+                    }
+                },
+                {
+                    "id": "line_3b_qualified_dividends",
+                    "description": "Line 3b - Qualified dividends",
+                    "dataSourcePath": "financials.incomeSources.dividends1099[0].qualifiedDividends",
+                    "position": {
+                        "x": 470,
+                        "y": 312,
+                        "width": 100,
+                        "height": 12
+                    },
+                    "rendering": {
+                        "type": "currency",
+                        "fontSize": 9,
+                        "alignment": "right"
+                    }
+                },
+                {
+                    "id": "line_9_total_income",
+                    "description": "Line 9 - Total income",
+                    "dataSourcePath": "computed.totalIncome",
+                    "position": {
+                        "x": 470,
+                        "y": 400,
+                        "width": 100,
+                        "height": 12
+                    },
+                    "rendering": {
+                        "type": "currency",
+                        "fontSize": 9,
+                        "fontWeight": "bold",
+                        "alignment": "right"
+                    }
+                },
+                {
+                    "id": "line_11_agi",
+                    "description": "Line 11 - Adjusted gross income",
+                    "dataSourcePath": "computed.agi",
+                    "position": {
+                        "x": 470,
+                        "y": 450,
+                        "width": 100,
+                        "height": 12
+                    },
+                    "rendering": {
+                        "type": "currency",
+                        "fontSize": 9,
+                        "fontWeight": "bold",
+                        "alignment": "right"
+                    }
+                }
+            ]
+        },
+        {
+            "pageNumber": 2,
+            "title": "Form 1040 - Page 2 (2024)",
+            "backgroundImageUrl": "https://example.com/forms/f1040_2024_page2.pdf",
+            "annotations": [
+                {
+                    "id": "line_12_standard_deduction",
+                    "description": "Line 12 - Standard deduction or itemized deductions",
+                    "dataSourcePath": "deductions.standard",
+                    "position": {
+                        "x": 470,
+                        "y": 100,
+                        "width": 100,
+                        "height": 12
+                    },
+                    "rendering": {
+                        "type": "currency",
+                        "fontSize": 9,
+                        "alignment": "right"
+                    },
+                    "condition": "deductions.type === 'standard'"
+                },
+                {
+                    "id": "line_15_taxable_income",
+                    "description": "Line 15 - Taxable income",
+                    "dataSourcePath": "computed.taxableIncome",
+                    "position": {
+                        "x": 470,
+                        "y": 200,
+                        "width": 100,
+                        "height": 12
+                    },
+                    "rendering": {
+                        "type": "currency",
+                        "fontSize": 9,
+                        "fontWeight": "bold",
+                        "alignment": "right"
+                    }
+                },
+                {
+                    "id": "line_24_total_tax",
+                    "description": "Line 24 - Total tax",
+                    "dataSourcePath": "computed.totalTax",
+                    "position": {
+                        "x": 470,
+                        "y": 350,
+                        "width": 100,
+                        "height": 12
+                    },
+                    "rendering": {
+                        "type": "currency",
+                        "fontSize": 9,
+                        "fontWeight": "bold",
+                        "alignment": "right"
+                    }
+                },
+                {
+                    "id": "line_34_refund",
+                    "description": "Line 34 - Amount you overpaid (refund)",
+                    "dataSourcePath": "computed.refundDue",
+                    "position": {
+                        "x": 470,
+                        "y": 500,
+                        "width": 100,
+                        "height": 12
+                    },
+                    "rendering": {
+                        "type": "currency",
+                        "fontSize": 10,
+                        "fontWeight": "bold",
+                        "alignment": "right",
+                        "color": "#006400"
+                    }
+                }
+            ]
+        }
+    ]
+}
